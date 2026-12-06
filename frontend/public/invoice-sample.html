@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Invoice - SAL-0009 - Ansari Birds & Poultry Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1e1b4b;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #3b0764;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .print-btn {
+      background: linear-gradient(135deg, #581c87 0%, #3b0764 100%);
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(59, 7, 100, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .print-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(59, 7, 100, 0.35);
+    }
+
+    /* A4 Page Container */
+    .page-container {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 14mm 16mm 14mm 16mm;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      position: relative;
+      display: flex;
+      flex-col: column;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Accent Stripe */
+    .top-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #3b0764 0%, #6b21a8 50%, #9333ea 100%);
+    }
+
+    /* Top Header Section */
+    .header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #ede9fe;
+      margin-bottom: 14px;
+    }
+
+    .brand-col {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .brand-logo-badge {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #4c1d95 0%, #3b0764 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(76, 29, 149, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #3b0764;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .brand-text .tagline {
+      font-size: 11px;
+      font-weight: 600;
+      color: #7c3aed;
+      margin-top: 2px;
+      letter-spacing: 0.2px;
+    }
+
+    .contact-col {
+      text-align: right;
+      font-size: 10px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    .contact-col .address {
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .contact-col .whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #3b0764;
+      font-weight: 700;
+      margin-top: 2px;
+      background: #f5f3ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #ddd6fe;
+    }
+
+    /* Meta & Customer Details Section */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 11px;
+    }
+
+    .billed-to-card {
+      background: #faf5ff;
+      border: 1.5px solid #d8b4fe;
+    }
+
+    .card-label {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #6b21a8;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .customer-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2e1065;
+      margin-bottom: 2px;
+    }
+
+    .customer-info-line {
+      color: #4c1d95;
+      font-weight: 600;
+      font-size: 10.5px;
+      margin-top: 2px;
+    }
+
+    .invoice-meta-card {
+      background: #ffffff;
+      border: 1.5px solid #ede9fe;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.5px 0;
+      border-bottom: 1px dashed #ede9fe;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .meta-key {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    .meta-val {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e1b4b;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge-tax-invoice {
+      background: #3b0764;
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Itemized Table */
+    .table-container {
+      margin-bottom: 14px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #d8b4fe;
+    }
+
+    table.invoice-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+
+    table.invoice-table thead th {
+      background: #3b0764;
+      color: #ffffff;
+      padding: 7px 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 9px;
+      border: none;
+    }
+
+    table.invoice-table thead th.text-left { text-align: left; }
+    table.invoice-table thead th.text-center { text-align: center; }
+    table.invoice-table thead th.text-right { text-align: right; }
+
+    table.invoice-table tbody tr {
+      border-bottom: 1px solid #ede9fe;
+    }
+
+    table.invoice-table tbody tr:nth-child(even) {
+      background-color: #faf5ff;
+    }
+
+    table.invoice-table tbody tr:nth-child(odd) {
+      background-color: #ffffff;
+    }
+
+    table.invoice-table tbody td {
+      padding: 5.5px 8px;
+      color: #1e1b4b;
+      vertical-align: middle;
+    }
+
+    .td-num {
+      color: #6b21a8;
+      font-weight: 700;
+      width: 28px;
+      text-align: center;
+    }
+
+    .td-desc {
+      font-weight: 700;
+      color: #1e1b4b;
+      letter-spacing: -0.1px;
+    }
+
+    .td-qty {
+      text-align: center;
+      font-weight: 700;
+      color: #3b0764;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .td-price, .td-disc, .td-total {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+
+    .td-price {
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    .td-disc {
+      color: #6b7280;
+    }
+
+    .td-total {
+      font-weight: 800;
+      color: #2e1065;
+    }
+
+    /* Financial Summary Section */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
+    .words-box {
+      background: #faf5ff;
+      border: 1px solid #ddd6fe;
+      border-left: 3px solid #6b21a8;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .words-label {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #6b21a8;
+      margin-bottom: 3px;
+    }
+
+    .words-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #2e1065;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 1.5px solid #ede9fe;
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 0;
+      font-size: 10px;
+      color: #4b5563;
+    }
+
+    .summary-line.divider {
+      border-top: 1px dashed #ddd6fe;
+      margin-top: 3px;
+      padding-top: 4px;
+    }
+
+    .summary-line .sum-val {
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: #1e1b4b;
+    }
+
+    .summary-line .sum-val.highlight-green {
+      color: #047857;
+      font-weight: 800;
+    }
+
+    .net-due-box {
+      background: linear-gradient(135deg, #3b0764 0%, #4c1d95 100%);
+      color: #ffffff;
+      padding: 7px 10px;
+      border-radius: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 5px;
+      box-shadow: 0 3px 8px rgba(59, 7, 100, 0.25);
+    }
+
+    .net-due-box .due-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .net-due-box .due-amount {
+      font-size: 13.5px;
+      font-weight: 900;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Footer & Notes Section */
+    .notes-box {
+      background: #faf5ff;
+      border: 1px solid #ede9fe;
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .notes-box p {
+      font-size: 9.5px;
+      color: #4c1d95;
+      line-height: 1.4;
+    }
+
+    .notes-box .customer-greeting {
+      font-weight: 800;
+      color: #3b0764;
+    }
+
+    .signatures-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .signature-block {
+      text-align: center;
+      width: 190px;
+    }
+
+    .sign-line {
+      border-bottom: 1.5px solid #3b0764;
+      margin-bottom: 5px;
+      height: 24px;
+    }
+
+    .sign-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #3b0764;
+      text-transform: uppercase;
+    }
+
+    .sign-subtitle {
+      font-size: 8px;
+      color: #6b7280;
+    }
+
+    .computer-gen-disclaimer {
+      text-align: center;
+      font-size: 8px;
+      font-weight: 700;
+      color: #6b7280;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding-top: 8px;
+      border-top: 1px solid #ede9fe;
+    }
+
+    /* Print Formatting */
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page-container {
+        width: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 10mm 12mm !important;
+        box-shadow: none !important;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+      </svg>
+      ANSARI BIRDS & POULTRY CARE - CORPORATE INVOICE TEMPLATE
+    </div>
+    <button class="print-btn" onclick="window.print()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Print / Save PDF (A4)
+    </button>
+  </div>
+
+  <!-- A4 Single-Page Container -->
+  <div class="page-container">
+    <div class="top-accent-bar"></div>
+
+    <div>
+      <!-- 1. TOP HEADER SECTION -->
+      <div class="header-section">
+        <div class="brand-col">
+          <div class="brand-logo-badge">AB</div>
+          <div class="brand-text">
+            <h1>ANSARI BIRDS & POULTRY CARE</h1>
+            <div class="tagline">Trusted Medicine for Birds & Poultry</div>
+          </div>
+        </div>
+
+        <div class="contact-col">
+          <div class="address">Sector 11 1/2 Iqbal Market, Orangi Town</div>
+          <div class="address">Karachi, Pakistan</div>
+          <div class="whatsapp">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            WhatsApp: 0345-3113556 / 0337-3113556
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. INVOICE META & CUSTOMER DETAILS SECTION -->
+      <div class="details-grid">
+        <!-- Left: BILLED TO Card with subtle lilac background and dark purple border -->
+        <div class="card billed-to-card">
+          <div class="card-label">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Billed To
+          </div>
+          <div class="customer-name">WASEEM BHAI</div>
+          <div class="customer-info-line">Contact: 03002212949</div>
+          <div class="customer-info-line">Address: LALUKHET MARKET</div>
+        </div>
+
+        <!-- Right: INVOICE DETAILS Card -->
+        <div class="card invoice-meta-card">
+          <div class="meta-row">
+            <span class="meta-key">Document Type</span>
+            <span class="badge-tax-invoice">TAX INVOICE</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Invoice No</span>
+            <span class="meta-val">SAL-0009</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Invoice Date</span>
+            <span class="meta-val">09 Oct 2026</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Delivery Mode</span>
+            <span class="meta-val">OWN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ITEMIZED TABLE -->
+      <div class="table-container">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th class="text-center" style="width: 5%;">#</th>
+              <th class="text-left" style="width: 47%;">Description</th>
+              <th class="text-center" style="width: 10%;">Qty</th>
+              <th class="text-right" style="width: 13%;">Price</th>
+              <th class="text-right" style="width: 11%;">Discount</th>
+              <th class="text-right" style="width: 14%;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-num">1</td>
+              <td class="td-desc">MULTINA 50 ML LOOSE PACK</td>
+              <td class="td-qty">2</td>
+              <td class="td-price">185.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">370.00</td>
+            </tr>
+            <tr>
+              <td class="td-num">2</td>
+              <td class="td-desc">VIMSEL-ORAL 50ML</td>
+              <td class="td-qty">2</td>
+              <td class="td-price">185.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">370.00</td>
+            </tr>
+            <tr>
+              <td class="td-num">3</td>
+              <td class="td-desc">E.A SEL 50ML</td>
+              <td class="td-qty">2</td>
+              <td class="td-price">185.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">370.00</td>
+            </tr>
+            <tr>
+              <td class="td-num">4</td>
+              <td class="td-desc">VITASOL SUPER 20g LOOS PACK</td>
+              <td class="td-qty">2</td>
+              <td class="td-price">190.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">380.00</td>
+            </tr>
+            <tr>
+              <td class="td-num">5</td>
+              <td class="td-desc">SEGVAN 10G</td>
+              <td class="td-qty">10</td>
+              <td class="td-price">40.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">400.00</td>
+            </tr>
+            <tr>
+              <td class="td-num">6</td>
+              <td class="td-desc">TRIFIL 50g LOOSE PACKING</td>
+              <td class="td-qty">2</td>
+              <td class="td-price">220.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">440.00</td>
+            </tr>
+            <tr>
+              <td class="td-num">7</td>
+              <td class="td-desc">PERMASOL 50G LOOSE PACK</td>
+              <td class="td-qty">2</td>
+              <td class="td-price">290.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">580.00</td>
+            </tr>
+            <tr>
+              <td class="td-num">8</td>
+              <td class="td-desc">MIALIQ SET 50ML L/P</td>
+              <td class="td-qty">2</td>
+              <td class="td-price">860.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">1,720.00</td>
+            </tr>
+            <tr>
+              <td class="td-num">9</td>
+              <td class="td-desc">SPARK 25 ML</td>
+              <td class="td-qty">2</td>
+              <td class="td-price">420.00</td>
+              <td class="td-disc">-</td>
+              <td class="td-total">840.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. FINANCIAL SUMMARY SECTION -->
+      <div class="summary-grid">
+        <div class="words-box">
+          <div class="words-label">Amount in Words</div>
+          <div class="words-text">Five Thousand Four Hundred and Seventy Rupees only</div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span class="sum-val">Rs 5,470.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Total Qty</span>
+            <span class="sum-val">26</span>
+          </div>
+          <div class="summary-line">
+            <span>Current Bill</span>
+            <span class="sum-val">Rs 5,470.00</span>
+          </div>
+          <div class="summary-line divider">
+            <span style="font-weight: 700;">Total Amount</span>
+            <span class="sum-val" style="font-weight: 800; font-size: 11px;">Rs 5,470.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Received Amount</span>
+            <span class="sum-val highlight-green">Rs 5,000.00</span>
+          </div>
+          <div class="net-due-box">
+            <span class="due-label">Net Balance Due</span>
+            <span class="due-amount">Rs 470.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. FOOTER & NOTES -->
+    <div>
+      <div class="notes-box">
+        <p><span class="customer-greeting">Dear Valued Customer,</span> Thank you for choosing Ansari Birds & Poultry Care. We truly appreciate your trust and support.</p>
+      </div>
+
+      <div class="signatures-row">
+        <div>
+          <p style="font-size: 8.5px; color: #6b7280;">Prepared by: DBI ERP Billing System</p>
+        </div>
+        <div class="signature-block">
+          <div class="sign-line"></div>
+          <div class="sign-title">Authorized Signatory</div>
+          <div class="sign-subtitle">Ansari Birds & Poultry Care</div>
+        </div>
+      </div>
+
+      <div class="computer-gen-disclaimer">
+        THIS IS A COMPUTER-GENERATED INVOICE. NO SIGNATURE IS REQUIRED
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
