@@ -5,3 +5,4 @@ backend/.env
 frontend/dist/
 *.log
 .DS_Store
+

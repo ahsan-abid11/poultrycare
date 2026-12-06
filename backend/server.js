@@ -53,13 +53,17 @@ app.use((req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log(`Local:   http://localhost:${PORT}`);
-  console.log(`Network: http://0.0.0.0:${PORT}`);
-  if (!process.env.DATABASE_URL) {
-    console.warn(
-      '[db] DATABASE_URL is not set. Add backend/.env — pages will not load data until PostgreSQL is configured.'
-    );
-  }
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
+    console.log(`Local:   http://localhost:${PORT}`);
+    console.log(`Network: http://0.0.0.0:${PORT}`);
+    if (!process.env.DATABASE_URL) {
+      console.warn(
+        '[db] DATABASE_URL is not set. Add backend/.env — pages will not load data until PostgreSQL is configured.'
+      );
+    }
+  });
+}
+
+module.exports = app;

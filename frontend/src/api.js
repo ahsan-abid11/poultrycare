@@ -1,10 +1,5 @@
-// Dev: same-origin /api via Vite proxy (works on localhost and LAN --host).
-// Prod: explicit API host unless VITE_API_URL is set.
-export const API_BASE =
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.DEV
-    ? ''
-    : `${window.location.protocol}//${window.location.hostname}:5000`);
+// Same-origin /api (works with Vite dev proxy, unified port 5000, and Vercel).
+export const API_BASE = import.meta.env.VITE_API_URL || '';
 
 /** Parse JSON from fetch; surface HTML/404 proxy mistakes as readable errors. */
 export async function fetchJson(url, options) {
